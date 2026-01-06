@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>บัญชีรายรับรายจ่าย</title>
+</head>
+
+<body>
+    <!-- --------------------------------------------HTML--------------------------------- -->
+    <div class="container">
+        <div class="header">
+            <h1>บัญชีรายรับรายจ่าย</h1>
+        </div>
+        <div class="resul-head">
+            <h3>ยอดคงเหลือ</h3>
+            <h1 id="resul-headvalue">฿ 0.00</h1>
+        </div>
+        <div class="result-score">
+            <div class="result-income">
+                <h1>รายรับ</h1>
+                <h3 id="result-income">฿0.00</h3>
+            </div>
+            <div class="result-expenses">
+                <h1>รายจ่าย</h1>
+                <h3 id="result-expenses">฿0.00</h3>
+            </div>
+            <div class="line-center"></div>
+        </div>
+        <div class="list" id="list">ประวัติธุรกรรม</div>
+        <div class="center-under-one"></div>
+
+        <!-- add list here below -->
+        <div class="addonkrub"></div>
+        <!-- add list here under -->
+
+        <div class="add-list">เพิ่มธุรกรรม</div>
+        <div class="center-under-two"></div>
+        <div class="tag-name">ชื่อธุรกรรม</div>
+        <div class="input-name-list">
+            <input type="text" class="input-name-box" placeholder="ระบุชื่อธุรกรรม" id="input-name-box" ; />
+        </div>
+        <div class="tag-name">
+            จำนวนเงิน <br />
+            ( +รายรับ , -รายจ่าย )
+        </div>
+        <div class="input-number-list">
+            <input type="number" class="input-number-box" placeholder="ระบุจำนวนเงิน" id="input-number-box" />
+        </div>
+
+        <button class="btn" id="btn">เพิ่มธุรกรรม</button>
+    </div>
+
+    <!-- --------------------------------JS--------------------------------------- -->
+    <script>
+        const input_name_box = document.getElementById("input-name-box");
+        const input_number_box = document.getElementById("input-number-box");
+        const btn = document.getElementById("btn");
+        const value_head = document.getElementById("resul-headvalue");
+        const result_income = document.getElementById("result-income");
+        const result_expenses = document.getElementById("result-expenses");
+
+        const addon_name_list = document.getElementById("addon-name-list"); // addon
+        const addon_value_list = document.getElementById("addon-value-list"); // addon
+
+        btn.addEventListener("click", updatestate);
+
+        const Arrno = {
+            positive_data: 0,
+            negative_data: 0,
+
+        };
+
+        function updatestate() {
+            const result = inputdata(); //เรียกค่าฟังก์ชั่นกลับคืนมาในปบบ Array
+            const data_boxone = input_name_box.value; //string value
+            const data_boxtwo = Number(input_number_box.value);
+
+
+
+            if (result.positive_data !== null) {
+                Arrno.positive_data += result.positive_data;
+            }if (result.negative_data !== null) {
+                Arrno.negative_data += result.negative_data;
+            }
+
+            let final_result = Arrno.positive_data + Arrno.negative_data;
+            let positive_result = Arrno.positive_data;
+            let negative_result = Arrno.negative_data;
+
+            value_head.innerHTML = `฿ ${final_result}`; // result ทั้งหมด
+            result_income.innerHTML = `฿ ${positive_result}`; // รายรับทั้งหมด
+            result_expenses.innerHTML = `฿ ${negative_result}`; //  รายจ่ายทั้งหมด
+
+            if (data_boxone == "") {
+                alert("โปรดใส่ค่าในช่อง ระบุชื่อธุรกรรม ");
+            }
+        }
+
+        function inputdata() {
+            const data_boxtwo = Number(input_number_box.value); //number
+            const data_boxone = input_name_box.value;
+            const target = document.querySelector(".addonkrub"); // บอกตำแหน่ง addon target
+            let positive_data = null;
+            let negative_data = null;
+
+            if (data_boxtwo > 0) {
+                positive_data = data_boxtwo;
+                const addon = document.createElement("div");
+                addon.className = "add-on";
+
+                const namee = document.createElement("h1");
+                namee.className = "addon-name-list";
+                namee.textContent = data_boxone;
+
+                const valuee = document.createElement("h1");
+                valuee.className = "addon-value-list";
+                valuee.textContent = data_boxtwo;
+
+                addon.append(namee, valuee);
+                target.appendChild(addon);
+
+                
+            } else if (data_boxtwo < 0) {
+                negative_data = data_boxtwo;
+                const addon = document.createElement("div");
+                addon.className = "add-on-two";
+
+                const namee = document.createElement("h1");
+                namee.className = "addon-name-list";
+                namee.textContent = data_boxone;
+
+                const valuee = document.createElement("h1");
+                valuee.className = "addon-value-list";
+                valuee.textContent = data_boxtwo;
+
+                addon.append(namee, valuee);
+                target.appendChild(addon);
+            } else {
+                alert("โปรดใส่ค่าในช่อง ระบุจำนวนเงิน");
+            }
+            return { positive_data, negative_data };
+
+
+            // addon positive data
+
+        }
+
+
+
+
+        //   addon negative data
+
+
+    </script>
+
+    <!-- --------------------------CSS------------------------------------- -->
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            /* border: 1px solid red; */
+            width: 500px;
+            margin: 50px auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: center;
+        }
+
+        .resul-head {
+            display: flex;
+            flex-direction: column;
+            margin-top: 40px;
+        }
+
+        .result-score {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 60px;
+            height: 120px;
+            align-items: center;
+            background-color: antiquewhite;
+            border-radius: 10px;
+
+            h1 {
+                font-size: 20px;
+            }
+
+            h3 {
+                font-size: 40px;
+            }
+        }
+
+        .result-income h3 {
+            color: green;
+        }
+
+        .result-expenses h3 {
+            color: rgb(250, 83, 83);
+        }
+
+        .line-center {
+            position: absolute;
+            left: 50%;
+            height: 80px;
+            border: 0.5px solid rgb(209, 198, 198);
+        }
+
+        .input-name-box {
+            margin-top: 10px;
+            width: 475px;
+            height: 50px;
+            margin-left: 10px;
+            border-radius: 5px;
+            padding-left: 10px;
+        }
+
+        .input-number-box {
+            margin-top: 10px;
+            width: 475px;
+            height: 50px;
+            margin-left: 10px;
+            border-radius: 5px;
+            padding-left: 10px;
+        }
+
+        .tag-name {
+            margin-top: 20px;
+        }
+
+        .center-under-one {
+            border: 1px solid rgb(209, 198, 198);
+            margin-top: 10px;
+        }
+
+        .list {
+            font-size: 30px;
+            margin-top: 30px;
+        }
+
+        .add-list {
+            font-size: 30px;
+            margin-top: 30px;
+        }
+
+        .center-under-two {
+            border: 1px solid rgb(209, 198, 198);
+            margin-top: 10px;
+        }
+
+        .btn {
+            margin: 30px 10px;
+            height: 50px;
+            width: 475px;
+            border-radius: 5px;
+            color: white;
+            background-color: purple;
+            cursor: pointer;
+            font-size: 25px;
+        }
+
+        .add-on {
+            display: flex;
+            width: 500px;
+            border: 1px solid rgb(0, 0, 0);
+            justify-content: space-between;
+            padding: 0 20px;
+            border-radius: 5px;
+            background-color: rgb(5, 158, 5);
+        }
+        .add-on-two {
+            display: flex;
+            width: 500px;
+            border: 1px solid rgb(0, 0, 0);
+            justify-content: space-between;
+            padding: 0 20px;
+            border-radius: 5px;
+            background-color: rgb(214, 23, 23);
+        }
+        </style>
+</body>
+
+</html>
